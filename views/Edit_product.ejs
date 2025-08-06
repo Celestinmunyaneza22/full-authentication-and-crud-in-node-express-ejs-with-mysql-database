@@ -1,0 +1,25 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+    <fieldset style="border-radius: 8px; width: 50%; box-shadow: 3px 5px 7px blue;">
+        <form action="" method="post">
+            <% for (var i=0; i<list.length; i++) { %>
+            <label for="name">ProductName</label>
+            <input type="text" name="product" value="<%= list[i].pname %>"><br><br>
+            <label for="pri">Price</label>
+            <input type="text" name="price" value="<%= list[i].price %>"><br><br>
+            <label for="cat">Category</label>
+            <input type="text" name="category" value="<%= list[i].category %>"><br><br>
+            <label for="quantity">Quantity</label>
+            <input type="number" name="quantity" value="<%= list[i].quantity %>"><br><br>
+            <% }%>
+            <button type="submit" name="save">Edit_Product</button>
+        </form>
+        </fieldset>
+</body>
+</html>

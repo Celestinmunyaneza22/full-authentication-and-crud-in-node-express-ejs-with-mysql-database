@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+    <p>
+        <a href="/home" style="margin: 10px;text-decoration: none;color: aquamarine;font-size: 25px;">Home</a>
+        <a href="/product" style="margin: 10px;text-decoration: none;color: aquamarine;font-size: 25px;">Product</a>
+    </p>
+    <fieldset style="border-radius: 8px; width: 50%; box-shadow: 3px 5px 7px blue;">
+    <form action="" method="post">
+        <label for="name">ProductName</label>
+        <input type="text" name="product"><br><br>
+        <label for="pri">Price</label>
+        <input type="text" name="price"><br><br>
+        <label for="cat">Category</label>
+        <input type="text" name="category"><br><br>
+        <label for="quantity">Quantity</label>
+        <input type="number" name="quantity"><br><br>
+        <button type="submit" name="save">Add_Product</button>
+    </form>
+    </fieldset>
+    <br><br>
+    <form method="POST">
+      <label for="pname"> Product Name </label>
+      <input type="text" name="search">
+      <button formaction="product/search">Search</button>
+      </form>
+    <br><br>
+    <table border="1" width="600px" style="border-collapse: collapse;">
+      <thead>
+        <th>#</th><th>ProductName</th><th>Price</th><th>Category</th><th>Quantity</th><th colspan="2">Actions</th>
+      </thead>
+      <tbody>
+        <% for(var i=0;i<result.length;i++) { %>
+        <tr>
+            <td><%= result[i].id %></td>
+            <td><%= result[i].pname %></td>
+            <td><%= result[i].price %></td>
+            <td><%= result[i].category %></td>
+            <td><%= result[i].quantity %></td>
+            <td>  
+            <a href="/edit_product/<%= result[i].id %>"><button>Edit</button></a>
+            <a href="/del_product/<%= result[i].id %>"><button>Delete</button></a>  
+            </td>
+            <%} %>
+        </tr>
+      </tbody> </table> </body> </html>
